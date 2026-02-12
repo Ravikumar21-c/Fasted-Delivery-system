@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="shortcut icon" href="https://lnk.ink/fasted-logo-org" type="image/png">
+    <title>Admin Dashboard|delivery-sys</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <header class="top-bar">
+        <div class="left">
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            <button class="back-btn" onclick="goHome()">Home</button>
+        </div>
+
+        <h1>Admin Dashboard</h1>
+    </header>
+
+
+
+
+
+
+    <p>Region: <span id="region"></span></p>
+
+    <hr>
+
+    <div class="form-card">
+        <h2>Add Delivery Boy</h2>
+
+        <input id="dbName" placeholder="Name">
+        <input id="dbEmail" placeholder="Email">
+        <input id="dbPassword" type="number" placeholder="Password">
+        <input id="dbRegion" placeholder="Region">
+
+        <button onclick="createDeliveryBoy()">Create Delivery Boy</button>
+    </div>
+
+    <hr>
+
+    <h2>Delivery Boys</h2>
+
+    <div id="deliveryBoyGrid" class="grid"></div>
+    <div id="deliveryModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h3>Deliveries</h3>
+            <button onclick="closeModal()">Close</button>
+
+            <ul id="deliveryList"></ul>
+        </div>
+    </div>
+    <hr>
+
+    <h2>All Deliveries</h2>
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Delivery Boy</th>
+                <th>Order ID</th>
+                <th>Amount</th>
+                <th>Payment</th>
+                <th>Receipt</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="deliveries"></tbody>
+    </table>
+
+    <br>
+    <button onclick="downloadExcel()">Download Excel</button>
+
+    <br>
+    <footer class="footer">
+        <p>© 2026 Delivery-Sys | support@deliverysys.com</p>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </footer>
+
+
+
+    <script type="module" src="dashboard.js"></script>
+
+</body>
+
+</html>

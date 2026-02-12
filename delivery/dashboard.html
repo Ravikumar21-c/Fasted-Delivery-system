@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Delivery Dashboard | delivery-sys</title>
+    <link rel="shortcut icon" href="https://lnk.ink/fasted-logo-org" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet" href="delivery.css">
+</head>
+
+<body>
+    <div class="app">
+
+
+
+
+
+        <div class="profile-card">
+
+            <!-- CLICKABLE IMAGE -->
+            <img id="profileImg"
+                src="https://res.cloudinary.com/dngrvfmcp/image/upload/v1768215135/cozwrnmigrqhybleqh73.png"
+                class="avatar" alt="Profile Picture">
+
+            <!-- HIDDEN FILE INPUT -->
+            <input type="file" id="profileUpload" accept="image/*" style="display:none">
+
+            <h3 id="profileName">Delivery Boy</h3>
+            <p id="email"></p>
+
+        </div>
+
+
+
+
+        <div class="stats">
+            <div>Total Deliveries: <span id="total">0</span></div>
+            <div>Pending: <span id="pending">0</span></div>
+        </div>
+
+
+
+
+
+
+        <hr>
+
+        <h3>Add Delivery</h3>
+
+        <input id="orderId" placeholder="Order ID">
+        <input id="amount" placeholder="Amount">
+        <select id="paymentType">
+            <option value="">Select Payment Type</option>
+            <option value="cash">Cash</option>
+            <option value="online">Online</option>
+        </select>
+
+        <div id="receiptBox" style="display:none;">
+            <label>Upload Payment Receipt</label>
+            <input type="file" id="receipt" accept="image/*">
+        </div>
+
+        <p id="msg"></p>
+
+
+        <button onclick="submitDelivery()">Submit</button>
+        <p id="msg"></p>
+
+        <hr>
+
+        <h3>Your Deliveries</h3>
+        <ul id="deliveries"></ul>
+
+
+        <!-- DUPLICATE ORDER POPUP -->
+        <div id="popup" class="popup-overlay">
+            <div class="popup-box">
+                <h4>Duplicate Order ID</h4>
+                <p>This Order ID already exists. Please use a different one.</p>
+                <button onclick="closePopup()">OK</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="module" src="dashboard.js"></script>
+</body>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+</footer>
+
+
+
+</html>
